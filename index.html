@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superior 1 Insulation | Better Insulation. Better Comfort. Superior Results.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16130f;
+    --charcoal:#221d19;
+    --charcoal-2:#2c2620;
+    --ember:#e2590f;
+    --ember-deep:#a83e0c;
+    --batt:#e7a99e;
+    --steel:#a19a92;
+    --paper:#efe6d3;
+    --paper-2:#e2d5b8;
+    --line: rgba(239,230,211,0.14);
+    --max: 1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:1.05;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em; }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 28px; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ember);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{ content:""; width:26px; height:2px; background:var(--ember); display:inline-block; }
+
+  /* ---------- TOPBAR ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(22,19,15,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:74px;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; font-family:'Oswald'; font-weight:700; font-size:20px; letter-spacing:0.03em; }
+  .brand .mark{
+    width:34px; height:34px; border-radius:3px;
+    background:linear-gradient(135deg, var(--ember), var(--ember-deep));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Oswald'; font-weight:700; color:var(--ink); font-size:19px;
+    transform:skewX(-8deg);
+  }
+  .brand .mark span{ transform:skewX(8deg); }
+  .brand small{ display:block; font-family:'IBM Plex Mono'; font-size:9.5px; letter-spacing:0.16em; color:var(--steel); font-weight:500; margin-top:2px; text-transform:uppercase; }
+  nav{ display:flex; gap:32px; font-size:14px; font-weight:500; }
+  nav a{ text-decoration:none; opacity:0.8; transition:opacity .2s; }
+  nav a:hover{ opacity:1; color:var(--ember); }
+  .call-pill{
+    display:flex; align-items:center; gap:8px;
+    background:var(--ember); color:var(--ink); font-weight:600;
+    padding:10px 18px; border-radius:2px; text-decoration:none;
+    font-size:14px; white-space:nowrap;
+    transition:background .2s;
+  }
+  .call-pill:hover{ background:#ff6b1e; }
+  .navwrap{ display:flex; align-items:center; gap:36px; }
+  @media (max-width:860px){ nav{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(ellipse 900px 500px at 82% -10%, rgba(226,89,15,0.25), transparent 60%),
+      linear-gradient(180deg, var(--ink), var(--charcoal) 120%);
+  }
+  .roofline{
+    position:absolute; inset:0; z-index:0; opacity:0.5;
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative; z-index:1;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px;
+    align-items:center;
+    padding:64px 0 52px;
+  }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; padding:44px 0 32px; gap:40px; } }
+
+  .hero h1{
+    font-size:clamp(38px, 5.6vw, 68px);
+    color:var(--paper);
+  }
+  .hero h1 .hl{
+    color:var(--ember);
+  }
+  .hero p.lede{
+    margin-top:22px; max-width:520px;
+    font-size:17.5px; color:#d8cfc0;
+  }
+  .hero-ctas{ display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 26px; font-weight:600; font-size:14.5px;
+    text-decoration:none; border-radius:2px; letter-spacing:0.02em;
+    transition:transform .15s ease, background .2s;
+  }
+  .btn-primary{ background:var(--ember); color:var(--ink); }
+  .btn-primary:hover{ background:#ff6b1e; transform:translateY(-2px); }
+  .btn-ghost{ border:1px solid rgba(239,230,211,0.35); color:var(--paper); }
+  .btn-ghost:hover{ border-color:var(--paper); transform:translateY(-2px); }
+
+  .hero-stats{ display:flex; gap:34px; margin-top:48px; flex-wrap:wrap; }
+  .hero-stats div b{ display:block; font-family:'Oswald'; font-size:28px; color:var(--ember); }
+  .hero-stats div span{ font-family:'IBM Plex Mono'; font-size:11px; color:var(--steel); text-transform:uppercase; letter-spacing:0.1em; }
+
+  /* photo diagnostic panel */
+  .diagram-card{
+    background:var(--charcoal-2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:16px 16px 18px;
+  }
+  .diagram-tabs{ display:flex; gap:0; margin-bottom:14px; border:1px solid var(--line); border-radius:2px; overflow:hidden; width:fit-content; }
+  .diagram-tabs button{
+    font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    background:transparent; color:var(--steel); border:none; padding:9px 16px; cursor:pointer;
+    transition:all .2s;
+  }
+  .diagram-tabs button.active{ background:var(--ember); color:var(--ink); font-weight:600; }
+  .diagram-caption{ font-size:13px; color:var(--steel); margin-top:14px; line-height:1.5; }
+  .diagram-caption b{ color:var(--paper); }
+  .hero-thumbs{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
+  .hero-thumbs img{
+    width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:2px;
+    border:1px solid var(--line); cursor:pointer; transition:opacity .2s, transform .2s;
+  }
+  .hero-thumbs img:hover{ opacity:0.85; transform:translateY(-2px); }
+
+  .photo-diag{ position:relative; border-radius:3px; overflow:hidden; aspect-ratio:449/350; }
+  .photo-diag img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .5s ease; }
+  .photo-diag img.show{ opacity:1; }
+  .photo-diag .vignette{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.55) 100%); pointer-events:none; }
+  .readout{
+    position:absolute; top:12px; right:12px; background:rgba(22,19,15,0.78); border:1px solid rgba(239,230,211,0.25);
+    padding:8px 12px; border-radius:2px; text-align:right; backdrop-filter:blur(2px);
+  }
+  .readout .t{ font-family:'IBM Plex Mono'; font-size:20px; font-weight:600; line-height:1; }
+  .readout .l{ font-family:'IBM Plex Mono'; font-size:9px; color:var(--steel); letter-spacing:0.1em; text-transform:uppercase; margin-top:3px; }
+  .readout.hot .t{ color:#ff7a3d; }
+  .readout.cool .t{ color:#6fd6a0; }
+  .callout{
+    position:absolute; display:flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono'; font-size:11px; color:var(--paper);
+    opacity:0; transition:opacity .4s ease .1s;
+  }
+  .callout.show{ opacity:1; }
+  .callout .dot{ width:8px; height:8px; border-radius:50%; background:var(--ember); box-shadow:0 0 0 4px rgba(226,89,15,0.25); flex-shrink:0; }
+  .callout.cool-dot .dot{ background:#4fb37a; box-shadow:0 0 0 4px rgba(79,179,122,0.25); }
+  .callout .tag{ background:rgba(22,19,15,0.82); padding:4px 9px; border-radius:2px; border:1px solid rgba(239,230,211,0.15); white-space:nowrap; }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding:64px 0; }
+  .section-head{ max-width:640px; margin-bottom:34px; }
+  .section-head h2{ font-size:clamp(28px,4vw,42px); color:var(--paper); }
+  .section-head p{ margin-top:14px; color:var(--steel); font-size:16px; }
+  .dark{ background:var(--ink); }
+  .charcoal-bg{ background:var(--charcoal); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .paper-bg{ background:var(--paper); color:var(--ink); }
+  .paper-bg .steel-txt{ color:#6b6156; }
+  .paper-bg .section-head p{ color:#6b6156; }
+
+  /* ---------- PROBLEM / MYTH ---------- */
+  .myth-strip{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line); }
+  @media (max-width:860px){ .myth-strip{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .myth-strip{ grid-template-columns:1fr; } }
+  .myth-item{ padding:18px 22px 18px 0; border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding-left:22px; }
+  .myth-item h4{ font-size:14.5px; color:var(--paper); text-transform:none; font-family:'Work Sans'; font-weight:600; margin-bottom:5px; letter-spacing:0; }
+  .myth-item p{ color:var(--steel); font-size:13px; }
+
+  /* ---------- PROCESS ---------- */
+  .process-track{
+    display:flex; align-items:flex-start;
+    border:1px solid var(--line); border-radius:4px;
+    padding:26px 20px;
+    background:var(--charcoal-2);
+    overflow-x:auto;
+  }
+  .proc-step{
+    flex:1; min-width:130px; position:relative; padding:0 14px;
+    display:flex; flex-direction:column; align-items:flex-start;
+  }
+  .proc-connector{ flex:0 0 20px; height:1px; background:var(--line); margin-top:15px; }
+  .proc-step .step-num{
+    font-family:'IBM Plex Mono'; font-size:11px; color:var(--ember); font-weight:600;
+    margin-bottom:10px; letter-spacing:0.06em;
+  }
+  .proc-step svg{ width:22px; height:22px; margin-bottom:10px; color:var(--ember); }
+  .proc-step h4{ font-size:13px; color:var(--paper); margin-bottom:5px; letter-spacing:0.01em; text-transform:none; font-family:'Work Sans'; font-weight:600; }
+  .proc-step p{ font-size:12px; color:var(--steel); line-height:1.4; }
+  @media (max-width:900px){
+    .process-track{ flex-direction:column; gap:18px; }
+    .proc-connector{ display:none; }
+    .proc-step{ width:100%; }
+  }
+
+  /* ---------- BEFORE / AFTER ---------- */
+  .ba-wrap{
+    position:relative; border-radius:4px; overflow:hidden; border:1px solid var(--line);
+    max-width:760px;
+  }
+  .ba-slider{ position:relative; width:100%; aspect-ratio:449/406; user-select:none; }
+  .ba-slider img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .ba-slider .after-img{ clip-path: inset(0 0 0 50%); }
+  .ba-handle{
+    position:absolute; top:0; bottom:0; left:50%;
+    width:3px; background:var(--ember); transform:translateX(-50%);
+    cursor:ew-resize;
+  }
+  .ba-handle::after{
+    content:"⇄"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:42px; height:42px; background:var(--ember); color:var(--ink); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700;
+  }
+  .ba-range{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; margin:0; }
+  .ba-labels{ display:flex; justify-content:space-between; margin-top:14px; }
+  .ba-labels span{ font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--steel); }
+
+  .strip{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:36px; }
+  @media (max-width:760px){ .strip{ grid-template-columns:repeat(2,1fr); } }
+  .strip img{ width:100%; height:150px; object-fit:cover; border-radius:3px; border:1px solid var(--line); }
+
+  /* ---------- DIFFERENCE / BENEFITS ---------- */
+  .diff-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  @media (max-width:900px){ .diff-grid{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:520px){ .diff-grid{ grid-template-columns:1fr 1fr; } }
+  .diff-cell{ background:var(--ink); padding:20px 16px; display:flex; flex-direction:column; align-items:flex-start; }
+  .diff-cell svg{ width:20px; height:20px; margin-bottom:12px; color:var(--ember); }
+  .diff-cell h4{ font-size:12.5px; color:var(--paper); letter-spacing:0.01em; text-transform:none; font-family:'Work Sans'; font-weight:600; }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  @media (max-width:860px){ .reviews-grid{ grid-template-columns:1fr; } }
+  .review-card{
+    background:var(--charcoal-2); border:1px solid var(--line); border-radius:4px;
+    padding:22px 22px 18px;
+  }
+  .review-card .stars{ color:#f4b400; font-size:14px; letter-spacing:2px; margin-bottom:12px; }
+  .review-card p{ font-size:13.5px; color:#d8cfc0; line-height:1.55; margin-bottom:14px; }
+  .review-card .reviewer{ font-family:'IBM Plex Mono'; font-size:11px; color:var(--steel); letter-spacing:0.04em; text-transform:uppercase; }
+
+  .benefit-pills{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .pill{
+    display:flex; align-items:center; gap:9px;
+    background:rgba(226,89,15,0.08); border:1px solid rgba(226,89,15,0.3);
+    padding:10px 16px; border-radius:999px; font-size:13.5px; color:var(--paper);
+  }
+  .pill svg{ width:14px; height:14px; color:var(--ember); flex-shrink:0; }
+
+  /* ---------- AUDIENCE ---------- */
+  .audience-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden; }
+  @media (max-width:760px){ .audience-grid{ grid-template-columns:1fr; } }
+  .aud-card{ background:var(--charcoal-2); padding:26px 28px; }
+  .aud-card h3{ color:var(--paper); }
+  .aud-card p{ color:var(--steel); font-size:13.5px; }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:56px; align-items:center; }
+  @media (max-width:900px){ .services-grid{ grid-template-columns:1fr; } }
+  .services-list{ display:flex; flex-direction:column; }
+  .service-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:13px 0; border-bottom:1px solid var(--line);
+  }
+  .service-row span.name{ font-family:'Work Sans'; font-weight:600; font-size:13.5px; color:var(--paper); }
+  .service-row span.tag{ font-family:'IBM Plex Mono'; font-size:10px; color:var(--steel); letter-spacing:0.06em; }
+
+  /* ---------- CTA / CONTACT ---------- */
+  .cta-band{
+    background:linear-gradient(120deg, var(--ember-deep), var(--ember));
+    color:var(--ink);
+  }
+  .cta-inner{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px; padding:56px 0; }
+  .cta-inner h2{ font-size:clamp(24px,3.4vw,36px); }
+  .cta-phones{ display:flex; gap:14px; flex-wrap:wrap; }
+  .cta-phones a{
+    background:var(--ink); color:var(--paper); padding:15px 24px; border-radius:2px;
+    text-decoration:none; font-weight:600; font-family:'IBM Plex Mono'; font-size:15px;
+    display:flex; align-items:center; gap:10px;
+  }
+
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:64px; }
+  @media (max-width:900px){ .contact-grid{ grid-template-columns:1fr; } }
+  .form{ display:flex; flex-direction:column; gap:16px; }
+  .form label{ font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--steel); margin-bottom:6px; display:block; }
+  .form input, .form select, .form textarea{
+    width:100%; background:var(--charcoal-2); border:1px solid var(--line); color:var(--paper);
+    padding:13px 14px; font-family:'Work Sans'; font-size:14.5px; border-radius:2px;
+  }
+  .form input:focus, .form select:focus, .form textarea:focus{ outline:2px solid var(--ember); outline-offset:1px; }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:520px){ .form-row{ grid-template-columns:1fr; } }
+  .form button{
+    margin-top:6px; background:var(--ember); color:var(--ink); border:none; padding:15px 20px;
+    font-weight:600; font-size:14.5px; border-radius:2px; cursor:pointer; letter-spacing:0.02em;
+    font-family:'Work Sans';
+  }
+  .form button:hover{ background:#ff6b1e; }
+  .contact-info h3{ font-size:20px; color:var(--paper); margin-bottom:18px; }
+  .contact-info .row{ display:flex; gap:14px; padding:16px 0; border-top:1px solid var(--line); }
+  .contact-info .row:last-child{ border-bottom:1px solid var(--line); }
+  .contact-info .row svg{ width:18px; height:18px; color:var(--ember); flex-shrink:0; margin-top:2px; }
+  .contact-info .row b{ display:block; font-size:14.5px; color:var(--paper); margin-bottom:2px; }
+  .contact-info .row span{ font-size:13.5px; color:var(--steel); }
+
+  footer{ border-top:1px solid var(--line); padding:36px 0; }
+  .footer-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer-inner p{ font-size:12.5px; color:var(--steel); font-family:'IBM Plex Mono'; letter-spacing:0.03em; }
+  .footer-tag{ font-family:'Oswald'; font-size:13px; letter-spacing:0.08em; color:var(--paper); text-transform:uppercase; }
+  .footer-tag .ember{ color:var(--ember); }
+</style>
+</head>
+<body>
+
+<!-- ============ TOPBAR ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark"><span>S1</span></div>
+      <div>
+        SUPERIOR<span style="color:var(--ember)">1</span>
+        <small>Insulation Co.</small>
+      </div>
+    </div>
+    <div class="navwrap">
+      <nav>
+        <a href="#problem">The Problem</a>
+        <a href="#process">Our Process</a>
+        <a href="#results">Results</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="call-pill" href="tel:4054209895">Call/Text 405-420-9895</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <svg class="roofline" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="-50,420 300,120 650,420" fill="none" stroke="#3a2f24" stroke-width="2"/>
+    <polyline points="500,480 850,180 1250,480" fill="none" stroke="#3a2f24" stroke-width="2"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Residential &amp; New Construction — Serving the OKC Metro</div>
+      <h1>Your A/C isn't<br>broken. Your <span class="hl">attic</span><br>is working <span class="hl">against</span> it.</h1>
+      <p class="lede">Every degree your system fights to hold is a degree leaking straight out through an under-insulated attic. We find the leak, seal it, and bring your home back to spec — so the equipment you already paid for can finally do its job.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#contact">Get a Free Attic Inspection</a>
+        <a class="btn btn-ghost" href="tel:4054209895">Call or Text 405-420-9895</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>Free</b><span>Inspection &amp; estimate</span></div>
+        <div><b>Licensed</b><span>&amp; insured crews</span></div>
+        <div><b>OKC Metro</b><span>Locally owned &amp; operated</span></div>
+      </div>
+    </div>
+    <div class="diagram-card">
+      <div class="diagram-tabs">
+        <button class="active" data-mode="before">This Attic — Before</button>
+        <button data-mode="after">This Attic — After</button>
+      </div>
+      <div class="photo-diag">
+        <img class="show" id="diagBefore" src="assets/attic-before-plain.jpg" alt="Attic before insulation with exposed ductwork">
+        <img id="diagAfter" src="assets/attic-after-plain.jpg" alt="Same attic after insulation, ductwork fully covered">
+        <div class="vignette"></div>
+        <div class="readout hot" id="diagReadout"><div class="t" id="diagTemp">148°F</div><div class="l">Attic surface temp</div></div>
+        <div class="callout show" id="c1" style="top:38%; left:10%;"><span class="dot"></span><span class="tag" id="c1t">Insulation depth: 4"</span></div>
+        <div class="callout show" id="c2" style="top:66%; left:52%;"><span class="dot"></span><span class="tag" id="c2t">Duct fully exposed to heat</span></div>
+        <div class="callout show" id="c3" style="top:20%; left:58%;"><span class="dot"></span><span class="tag" id="c3t">Thin, uneven coverage</span></div>
+      </div>
+      <p class="diagram-caption" id="diagramCaption"><b>Before:</b> a real job we measured — 4" of settled insulation and exposed ductwork sitting in 148° attic air. That heat radiates straight into the ceiling below.</p>
+      <div class="hero-thumbs">
+        <img src="assets/attic-sq-1.jpg" alt="Attic duct and insulation detail 1">
+        <img src="assets/attic-sq-2.jpg" alt="Attic duct and insulation detail 2">
+        <img src="assets/attic-sq-3.jpg" alt="Attic duct and insulation detail 3">
+        <img src="assets/attic-sq-4.jpg" alt="Attic duct and insulation detail 4">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE PROBLEM (compact strip) ============ -->
+<section id="problem" class="dark" style="padding:56px 0;">
+  <div class="wrap">
+    <div class="eyebrow" style="margin-bottom:20px;">It's Not Your A/C — It's Your Insulation</div>
+    <div class="myth-strip">
+      <div class="myth-item"><h4>Rooms that never feel right</h4><p>Upstairs bakes, downstairs stays cold.</p></div>
+      <div class="myth-item"><h4>System runs constantly</h4><p>It's compensating, not undersized.</p></div>
+      <div class="myth-item"><h4>Bills climb every year</h4><p>Old insulation settles and thins out over time.</p></div>
+      <div class="myth-item"><h4>New unit didn't fix it</h4><p>The insulation was always the real issue.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process" class="charcoal-bg" style="padding:56px 0;">
+  <div class="wrap">
+    <div class="eyebrow" style="margin-bottom:20px;">Our 5-Step Process — Same Sequence, Every Job</div>
+    <div class="process-track">
+      <div class="proc-step">
+        <div class="step-num">01</div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6"/><line x1="20" y1="20" x2="14.5" y2="14.5"/></svg>
+        <h4>Inspection</h4>
+        <p>Check leaks, moisture &amp; existing levels.</p>
+      </div>
+      <div class="proc-connector"></div>
+      <div class="proc-step">
+        <div class="step-num">02</div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 16h15a3 3 0 1 1-3 3"/></svg>
+        <h4>Air Sealing</h4>
+        <p>Seal gaps &amp; penetrations.</p>
+      </div>
+      <div class="proc-connector"></div>
+      <div class="proc-step">
+        <div class="step-num">03</div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V8l8-5 8 5v12"/><path d="M9 20v-6h6v6"/></svg>
+        <h4>Ventilation</h4>
+        <p>Baffles set for proper airflow.</p>
+      </div>
+      <div class="proc-connector"></div>
+      <div class="proc-step">
+        <div class="step-num">04</div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg>
+        <h4>Insulation</h4>
+        <p>Blown in to optimal depth.</p>
+      </div>
+      <div class="proc-connector"></div>
+      <div class="proc-step">
+        <div class="step-num">05</div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h4>Verification</h4>
+        <p>Depth &amp; R-value confirmed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS / BEFORE AFTER ============ -->
+<section id="results" class="dark" style="padding:64px 0;">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:28px;">
+      <div class="eyebrow">See The Difference</div>
+      <h2>Same attic. Same ductwork. Different insulation.</h2>
+    </div>
+
+    <div class="ba-wrap">
+      <div class="ba-slider" id="baSlider">
+        <img src="assets/attic-before.jpg" alt="Attic before insulation, showing exposed ductwork and thin, uneven insulation">
+        <img class="after-img" id="afterImg" src="assets/attic-after.jpg" alt="Same attic after blown-in insulation, ductwork fully surrounded by full-depth insulation">
+        <div class="ba-handle" id="baHandle"></div>
+        <input type="range" class="ba-range" id="baRange" min="0" max="100" value="50" aria-label="Slide to compare before and after insulation">
+      </div>
+    </div>
+    <div class="ba-labels" style="max-width:760px;"><span>Before — exposed &amp; uneven</span><span>After — full, verified depth</span></div>
+  </div>
+</section>
+
+<!-- ============ DIFFERENCE / BENEFITS ============ -->
+<section class="charcoal-bg" style="padding:56px 0;">
+  <div class="wrap">
+    <div class="eyebrow" style="margin-bottom:20px;">The Superior 1 Difference — We Don't Guess, We Measure</div>
+    <div class="diff-grid">
+      <div class="diff-cell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <h4>Lower Bills</h4>
+      </div>
+      <div class="diff-cell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="6" height="20" rx="3"/><path d="M14 9c2 0 5 3 5 7"/><path d="M14 5c3 0 8 4 8 11"/></svg>
+        <h4>Consistent Comfort</h4>
+      </div>
+      <div class="diff-cell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V8l8-5 8 5v12"/><path d="M9 20v-6h6v6"/></svg>
+        <h4>Proper Airflow</h4>
+      </div>
+      <div class="diff-cell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h4>Verified Results</h4>
+      </div>
+      <div class="diff-cell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg>
+        <h4>Quieter Home</h4>
+      </div>
+      <div class="diff-cell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        <h4>Higher Home Value</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUDIENCE (compact) ============ -->
+<section class="dark" style="padding:0 0 56px;">
+  <div class="wrap">
+    <div class="audience-grid">
+      <div class="aud-card">
+        <div class="eyebrow" style="margin-bottom:10px;">Homeowners</div>
+        <h3 style="font-size:19px; margin-bottom:8px;">Fix the comfort problem for good</h3>
+        <p style="margin-bottom:0;">Free inspection, air sealing, and full removal &amp; replacement — with verified before-and-after R-value.</p>
+      </div>
+      <div class="aud-card">
+        <div class="eyebrow" style="margin-bottom:10px;">Builders &amp; New Construction</div>
+        <h3 style="font-size:19px; margin-bottom:8px;">Spec it right from day one</h3>
+        <p style="margin-bottom:0;">Code-compliant installs, phase pricing, and documented depth &amp; R-value paperwork for every inspection.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<!-- NOTE FOR JULS: these 3 cards are placeholder/example reviews to show the design.
+     Swap in real customer quotes as they come in. The "Read Our Reviews" button below
+     links to a general Google search for now — once the business has a Google Business
+     Profile, replace GOOGLE_PLACE_ID below with the real Place ID (same approach used
+     for Clipr's review links) so it deep-links straight to their Google review page. -->
+<section class="charcoal-bg" style="padding:56px 0;">
+  <div class="wrap">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
+      <div class="eyebrow" style="margin-bottom:0;">What Homeowners Are Saying</div>
+      <a class="btn btn-ghost" href="https://search.google.com/local/writereview?placeid=GOOGLE_PLACE_ID" target="_blank" rel="noopener" style="padding:10px 18px; font-size:13px;">
+        <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.99.66-2.25 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.85A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.09A6.6 6.6 0 0 1 5.5 12c0-.73.13-1.43.34-2.09V7.06H2.18A11 11 0 0 0 1 12c0 1.77.43 3.45 1.18 4.94z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.85C6.71 7.31 9.14 5.38 12 5.38z"/></svg>
+        Read Our Reviews
+      </a>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Our upstairs finally feels the same as downstairs. Didn't expect that much of a difference from insulation alone."</p>
+        <div class="reviewer">Sample review — Edmond, OK</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Fast, clean install and they showed us the before-and-after depth so we knew exactly what we paid for."</p>
+        <div class="reviewer">Sample review — Norman, OK</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Called about our energy bill expecting an A/C repair quote. Turned out it was the attic the whole time."</p>
+        <div class="reviewer">Sample review — OKC Metro</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<div class="cta-band">
+  <div class="wrap cta-inner" style="padding:34px 0;">
+    <h2 style="font-size:clamp(20px,2.6vw,28px);">Free attic inspection. Free estimate. No pressure.</h2>
+    <div class="cta-phones">
+      <a href="tel:4054209895">Kayden — 405-420-9895</a>
+      <a href="tel:4055664060">Landon — 405-566-4060</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONTACT + SERVICES ============ -->
+<section id="contact" class="dark">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="section-head">
+        <div class="eyebrow">Request Your Free Inspection</div>
+        <h2>Let's find out what your attic is costing you.</h2>
+      </div>
+      <form class="form" action="mailto:info@superior1insulation.com" method="post" enctype="text/plain">
+        <div class="form-row">
+          <div><label for="name">Name</label><input id="name" name="name" type="text" required></div>
+          <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required></div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="type">I am a</label>
+            <select id="type" name="type">
+              <option>Homeowner</option>
+              <option>Builder / New Construction</option>
+              <option>Property Manager</option>
+            </select>
+          </div>
+          <div>
+            <label for="issue">Biggest issue</label>
+            <select id="issue" name="issue">
+              <option>A/C runs constantly</option>
+              <option>Uneven room temps</option>
+              <option>Rising energy bills</option>
+              <option>New build — need a quote</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit">Request Free Inspection</button>
+      </form>
+    </div>
+
+    <div class="contact-info">
+      <h3 id="services">Services</h3>
+      <div class="services-list" style="margin-bottom:8px;">
+        <div class="service-row"><span class="name">Blow-In Attic Insulation</span><span class="tag">Core Service</span></div>
+        <div class="service-row"><span class="name">Attic Inspections</span><span class="tag">Free</span></div>
+        <div class="service-row"><span class="name">Air Sealing</span><span class="tag">Gaps &amp; Penetrations</span></div>
+        <div class="service-row"><span class="name">Ventilation &amp; Baffles</span><span class="tag">Airflow Protection</span></div>
+        <div class="service-row"><span class="name">Removal &amp; Replacement</span><span class="tag">Full Reset</span></div>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.78.6 2.63a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.45-1.17a2 2 0 0 1 2.11-.45c.85.28 1.73.48 2.63.6A2 2 0 0 1 22 16.92z"/></svg>
+        <div><b>Kayden Ritter</b><span><a href="tel:4054209895">405-420-9895</a> — call or text</span></div>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.78.6 2.63a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.45-1.17a2 2 0 0 1 2.11-.45c.85.28 1.73.48 2.63.6A2 2 0 0 1 22 16.92z"/></svg>
+        <div><b>Landon Wicker</b><span><a href="tel:4055664060">405-566-4060</a> — call or text</span></div>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div><b>Service Area</b><span>Residential &amp; new construction, OKC metro &amp; surrounding communities</span></div>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <div><b>Estimates</b><span>Free attic inspections &amp; free estimates, always</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-tag">Better Insulation. Better Comfort. <span class="ember">Superior Results.</span></div>
+    <p>© 2026 Superior 1 Insulation. Proudly serving our community with honest work.</p>
+  </div>
+</footer>
+
+<script>
+  // Before/After slider
+  const range = document.getElementById('baRange');
+  const afterImg = document.getElementById('afterImg');
+  const handle = document.getElementById('baHandle');
+  function updateSlider(v){
+    afterImg.style.clipPath = `inset(0 0 0 ${v}%)`;
+    handle.style.left = v + '%';
+  }
+  range.addEventListener('input', e => updateSlider(e.target.value));
+  updateSlider(50);
+
+  // Photo diagnostic toggle
+  const tabs = document.querySelectorAll('.diagram-tabs button');
+  const imgBefore = document.getElementById('diagBefore');
+  const imgAfter = document.getElementById('diagAfter');
+  const readout = document.getElementById('diagReadout');
+  const temp = document.getElementById('diagTemp');
+  const caption = document.getElementById('diagramCaption');
+  const c1 = document.getElementById('c1t'), c2 = document.getElementById('c2t'), c3 = document.getElementById('c3t');
+  const dot1 = document.getElementById('c1'), dot2 = document.getElementById('c2'), dot3 = document.getElementById('c3');
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.dataset.mode;
+      if(mode === 'before'){
+        imgBefore.classList.add('show'); imgAfter.classList.remove('show');
+        readout.classList.remove('cool'); readout.classList.add('hot');
+        temp.textContent = '148°F';
+        c1.textContent = 'Insulation depth: 4"';
+        c2.textContent = 'Duct fully exposed to heat';
+        c3.textContent = 'Thin, uneven coverage';
+        [dot1,dot2,dot3].forEach(d=>d.classList.remove('cool-dot'));
+        caption.innerHTML = '<b>Before:</b> a real job we measured — 4" of settled insulation and exposed ductwork sitting in 148° attic air. That heat radiates straight into the ceiling below.';
+      } else {
+        imgAfter.classList.add('show'); imgBefore.classList.remove('show');
+        readout.classList.remove('hot'); readout.classList.add('cool');
+        temp.textContent = '96°F';
+        c1.textContent = 'Insulation depth: 15"';
+        c2.textContent = 'Duct fully buried, sealed';
+        c3.textContent = 'Full, even coverage';
+        [dot1,dot2,dot3].forEach(d=>d.classList.add('cool-dot'));
+        caption.innerHTML = '<b>After:</b> same attic, verified 15" depth with full, even coverage. Attic surface temp drops over 50° — and that heat never makes it to your ceiling.';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
